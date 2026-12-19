@@ -1,0 +1,28 @@
+{
+  "title": "Aircraft engine remaining useful life",
+  "business_question": "Predict remaining useful cycles of held-out simulated turbofan engines using NASA C-MAPSS FD001 trajectories.",
+  "metrics": {
+    "Train cycles": "20,631",
+    "Train engines": "100",
+    "Test engines": "100",
+    "Test MAE (cycles)": "26.64",
+    "Test RMSE (cycles)": "31.89",
+    "Mean baseline RMSE": "52.62"
+  },
+  "findings": [
+    "Ridge model RMSE is 31.9 cycles compared with 52.6 for the constant training mean.",
+    "Investigate overestimates and quantify uncertainty before maintenance decisions."
+  ],
+  "method": [
+    "Reference training RUL from each full terminal cycle. Remove constant sensors and use causal 5-cycle rolling averages.",
+    "Train standardized ridge regression; official truncated test engines and RUL labels evaluated only at terminal observed cycle."
+  ],
+  "limitations": [
+    "C-MAPSS is a simulated engineering benchmark, not real airline maintenance records. FD001 only.",
+    "Not validated for safety-critical deployment."
+  ],
+  "sources": [
+    "NASA C-MAPSS: https://data.nasa.gov/dataset/C-MAPSS-Aircraft-Engine-Simulator-Data/xaut-bemq",
+    "Mirror: https://github.com/DemetraAS/C-MAPSS"
+  ]
+}

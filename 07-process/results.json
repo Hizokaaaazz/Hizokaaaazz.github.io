@@ -1,0 +1,29 @@
+{
+  "title": "Chemical process abnormality monitoring",
+  "business_question": "Test PCA-based residual monitoring on independently simulated Tennessee Eastman process runs.",
+  "metrics": {
+    "Training observations": "500",
+    "Variables": "52",
+    "PCA components": "31",
+    "SPE threshold": "10.40",
+    "Normal test alarm rate": "23.1%",
+    "Fault 1 post-onset alarms": "100.0%",
+    "Fault 4 post-onset alarms": "100.0%"
+  },
+  "findings": [
+    "Compare false alarm burden against detection on the two fault scenarios.",
+    "XMV10 has the largest fault 4 residual contribution; investigate related process variables, not a conclusive root cause."
+  ],
+  "method": [
+    "Standardize normal training observations; retain enough PCA components to explain 90% variance.",
+    "Set SPE threshold to training 99th percentile; independent normal and two fault tests, nominal fault onset after 160 samples."
+  ],
+  "limitations": [
+    "Simulated reference dataset; only two fault scenarios and one run per scenario. Train quantile does not guarantee independent false alarm rate.",
+    "PCA residual contributions are associations, not definitive root causes."
+  ],
+  "sources": [
+    "Tennessee Eastman reference data: https://github.com/camaramm/tennessee-eastman-profBraatz",
+    "Data format: https://github.com/jkitchin/tennessee-eastman-profbraatz/blob/master/data/README.md"
+  ]
+}

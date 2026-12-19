@@ -1,0 +1,28 @@
+{
+  "title": "Pharmaceutical sales forecasting",
+  "business_question": "Estimate future monthly Australian antidiabetic pharmacy sales and test seasonal forecast performance.",
+  "metrics": {
+    "Monthly observations": "204",
+    "Holdout months": "24",
+    "Selected model": "Log seasonal trend",
+    "Holdout MAE (AUD m)": "1.86",
+    "Holdout RMSE (AUD m)": "2.11",
+    "Next 12 months (AUD m)": "303.70"
+  },
+  "findings": [
+    "Log seasonal trend has the lower holdout MAE (1.859 million AUD).",
+    "Use seasonal projection for sales-planning discussions; re-evaluate as months arrive."
+  ],
+  "method": [
+    "Final 24 months held out; compare seasonal-naive with log-scale trend and harmonic seasonality.",
+    "Refit selected model using all observations for next 12 months."
+  ],
+  "limitations": [
+    "Historical nominal sales values, not SKU units; cannot calculate reorder quantities, safety stock or actual savings.",
+    "No forecast uncertainty intervals or separate final test after model selection."
+  ],
+  "sources": [
+    "Hyndman fpp2 a10: https://pkg.robjhyndman.com/fpp2/reference/a10.html",
+    "Data mirror: https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/fpp2/a10.csv"
+  ]
+}

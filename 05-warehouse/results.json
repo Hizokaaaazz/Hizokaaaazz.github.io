@@ -1,0 +1,29 @@
+{
+  "title": "Taxi trips data warehouse",
+  "business_question": "Automate validated ingestion and build a dimensional SQL warehouse from an actual NYC taxi trip sample.",
+  "metrics": {
+    "Input rows": "6,433",
+    "Validated facts": "6,427",
+    "Excluded rows": "6",
+    "Zone dimension members": "195",
+    "Total charges (USD)": "119,019.87",
+    "Retry added rows": "0"
+  },
+  "findings": [
+    "Batch 2 replay inserts zero facts; the primary key demonstrates idempotency.",
+    "Manhattan has the most recorded pickups among this sample."
+  ],
+  "method": [
+    "Validate durations, distance and total; hash exact source row to surrogate trip key.",
+    "Load pickup-zone dimension, then two date partitions; retry with INSERT OR IGNORE.",
+    "Assert reconciliation, replay idempotence and foreign-key integrity; aggregate SQL marts."
+  ],
+  "limitations": [
+    "Seaborn example sample, not full citywide TLC records. Exact hash duplicates may describe distinct identical rides.",
+    "SQLite demonstration, not a verified PostgreSQL/dbt/Docker implementation."
+  ],
+  "sources": [
+    "https://github.com/mwaskom/seaborn-data/blob/master/taxis.csv",
+    "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"
+  ]
+}

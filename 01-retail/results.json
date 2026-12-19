@@ -1,0 +1,29 @@
+{
+  "title": "Retail sales and customer intelligence",
+  "business_question": "Analyze source invoice records, sales concentration, cancellations and customer purchase patterns.",
+  "metrics": {
+    "Input invoice lines": "11,999",
+    "Gross sales (GBP)": "214,755.63",
+    "Cancellation value (GBP)": "3,926.25",
+    "Net recorded value (GBP)": "210,829.38",
+    "Orders": "469",
+    "Identified customers": "335"
+  },
+  "findings": [
+    "United Kingdom contributes 92.5% of gross value.",
+    "REGENCY CAKESTAND 3 TIER leads gross sales with GBP 8,786.61.",
+    "Cancellation value is 1.8% of gross sales; audit the largest cancellations."
+  ],
+  "method": [
+    "Quantity × unit price; keep cancellations separate, remove zero quantity and nonpositive unit price from aggregate.",
+    "Customer RFM snapshot uses gross spend, distinct invoices and recency; exclude missing customer IDs."
+  ],
+  "limitations": [
+    "First 12,000 CSV lines including header, not a full-year representative sample.",
+    "No cost data, cancellation cash settlement or retention claims."
+  ],
+  "sources": [
+    "Chen (2015), UCI Online Retail, CC BY 4.0: https://doi.org/10.24432/C5BW33",
+    "CSV mirror: https://github.com/dbdmg/data-science-lab/blob/master/datasets/online_retail.csv"
+  ]
+}

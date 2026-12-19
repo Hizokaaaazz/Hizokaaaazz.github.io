@@ -1,0 +1,26 @@
+{
+  "title": "Aviation delay diagnostics",
+  "business_question": "Explore historical US flight delay patterns, airport exposure and time of day.",
+  "metrics": {
+    "Flight records": "2,000",
+    "Origins": "155",
+    "Period": "2001-01-01 to 2001-03-31",
+    "15-min delay share": "22.6%",
+    "Median delay mins": "0.00",
+    "95th percentile mins": "59.00"
+  },
+  "findings": [
+    "JFK has the highest observed delay rate among origins with ≥20 records (54.2%, n=24).",
+    "Focus on data-rich origins and time bands; request a larger dataset before operational decisions."
+  ],
+  "method": [
+    "Parse timestamps, construct routes, flag delay ≥15 minutes, compare rates and sample counts.",
+    "Use empirical tail quantiles to capture skew."
+  ],
+  "limitations": [
+    "Vega Datasets 2,000-flight sample, not a current or population-representative panel. Delay field type and causes not supplied."
+  ],
+  "sources": [
+    "https://github.com/vega/vega-datasets/blob/main/data/flights-2k.json"
+  ]
+}

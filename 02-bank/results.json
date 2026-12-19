@@ -1,0 +1,28 @@
+{
+  "title": "Bank marketing conversion analytics",
+  "business_question": "Prioritize bank term-deposit campaign responses before the call outcome is known.",
+  "metrics": {
+    "Records": "4,521",
+    "Holdout records": "1,131",
+    "ROC-AUC": "0.689",
+    "Holdout conversion": "11.6%",
+    "Top decile conversion": "37.2%",
+    "Top decile lift": "3.21×"
+  },
+  "findings": [
+    "Top-score decile conversion: 37.2% vs 11.6% baseline. Test prioritization in a randomized pilot.",
+    "Check fairness by group and avoid interpreting coefficients causally."
+  ],
+  "method": [
+    "Stratified 75/25 randomized holdout; fit category levels and scaling to training only.",
+    "Exclude call duration to prevent leakage; regularized logistic regression via NumPy gradient descent.",
+    "Use rank-based ROC-AUC and response lift."
+  ],
+  "limitations": [
+    "Historical UCI 10% bank.csv sample. Conversion is not churn; no campaign cost or causal effect."
+  ],
+  "sources": [
+    "Moro et al., UCI Bank Marketing: https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "Mirror: https://github.com/leandrocapela/uci-bank-marketing/blob/master/bank.csv"
+  ]
+}

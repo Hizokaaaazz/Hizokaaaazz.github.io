@@ -1,0 +1,29 @@
+{
+  "title": "Steel plant energy intelligence",
+  "business_question": "Analyze measured industrial electricity patterns and test a calendar-based energy forecast.",
+  "metrics": {
+    "Interval records": "35,040",
+    "Total consumption (kWh)": "959,636.71",
+    "Peak 15-min consumption (kWh)": "157.18",
+    "Test MAE (kWh)": "11.15",
+    "Calendar RMSE": "19.44",
+    "Mean baseline RMSE": "28.38"
+  },
+  "findings": [
+    "Maximum_Load has highest aggregate energy use, but production output is needed to infer efficiency.",
+    "Calendar model RMSE 19.44 vs baseline 28.38 kWh.",
+    "A hypothetical 5% reduction corresponds to 47,982 kWh over observed period, not a measured saving."
+  ],
+  "method": [
+    "Combine contiguous raw extracts, parse dates, verify 35,040 unique timestamps.",
+    "Hold out last 30 days; train weekday/quarter-hour mean profile. Exclude contemporaneous load and CO2 as forecast inputs."
+  ],
+  "limitations": [
+    "No production tonnage, tariff or intervention; cannot infer efficiency per tonne or actual savings.",
+    "Hypothetical reduction not validated; emissions factor depends on supply."
+  ],
+  "sources": [
+    "UCI Steel Industry Energy Consumption, CC BY 4.0: https://doi.org/10.24432/C52G8C",
+    "Mirror: https://github.com/ericruizs/Energy-Predictions-for-Steel-Factory/blob/master/Steel_industry_data.csv"
+  ]
+}
