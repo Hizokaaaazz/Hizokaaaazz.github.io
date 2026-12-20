@@ -9,3 +9,10 @@ html[data-theme="dark"] .contact-section{background:#111c2bd9;border-color:#3441
 /* Independent analytical report pages: dark chrome, neutral chart surfaces. */
 html[data-theme="dark"] body>header:not(.navshell),html[data-theme="dark"] .foot{position:relative;z-index:1;background:#121e2feb;color:#eff2f6}html[data-theme="dark"] .casehero p,html[data-theme="dark"] body>header:not(.navshell) .navlinks a{color:#c1cfde}html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .foot a{color:#edb794}html[data-theme="dark"] .kpi,html[data-theme="dark"] .panel{background:#152337;border-color:#354760;color:#eef3fa}html[data-theme="dark"] .kpi strong{color:#edb794}html[data-theme="dark"] .panel a,html[data-theme="dark"] .asset{color:#edb794}html[data-theme="dark"] .muted{color:#b9c8da}html[data-theme="dark"] .plots figure{background:#fff;border-color:#40516a}html[data-theme="dark"] .foot{color:#b9c8da}
 @media(max-width:680px){.navshell{width:calc(100% - 18px)}.nav{gap:6px}.theme-switch{width:28px;height:28px;flex-basis:28px;order:2}.theme-glyph{font-size:16px}.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tool-tile{min-height:80px;padding:8px 4px}.tool-tile img{width:35px;height:35px}.tool-tile span{font-size:9px}}@media(max-width:360px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media print{.starfield,.theme-switch{display:none!important}html[data-theme="dark"] body{background:white;color:#242a25}.cv-sheet{background:white!important;color:#242a25!important}}
+/* Continuous full-viewport stars stay visible through section backgrounds. */
+html[data-theme="dark"] .starfield{position:fixed;inset:0;width:100vw;height:100vh;opacity:1;z-index:0;pointer-events:none}
+html[data-theme="dark"] .statband{background:#111c2b65}
+html[data-theme="dark"] .project-section{background:#0c152365}
+html[data-theme="dark"] .contact-section{background:#111c2b65}
+html[data-theme="dark"] .project-section:before{opacity:.035}
+html[data-theme="dark"] .hero-depth-glow{opacity:.85}

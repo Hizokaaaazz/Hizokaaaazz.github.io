@@ -1,4 +1,4 @@
-@import url("portrait-clip.css");
+/* Portrait uses a transparent PNG rather than a polygon mask. */
 /* Cinematic hero: independent name, subject and ambient layers. */
 html[data-theme] .hero-cinematic{--depth-ink:#eeeee8;--depth-muted:#b9c7d8;--depth-accent:#edb794;--name-x:0px;--name-y:0px;--subject-x:0px;--subject-y:0px;--glow-x:0px;--glow-y:0px;position:relative;display:block;width:100%;min-height:max(720px,100svh);padding:0;margin:0;overflow:hidden;isolation:isolate;background:transparent;color:var(--depth-ink)}
 html[data-theme="light"] .hero-cinematic{--depth-ink:#292d28;--depth-muted:#626c62;--depth-accent:#a34229;background:radial-gradient(ellipse at 50% 63%,#ded5c2 0,transparent 63%),#f3efe5}
@@ -13,8 +13,8 @@ html[data-theme] .hero-cinematic .hero-name{position:absolute;top:17%;left:0;wid
 .hero-name-dot{color:var(--depth-accent)}
 @keyframes name-arrive{0%{opacity:0;transform:translateY(34px);filter:blur(7px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
 .hero-subject-layer{position:absolute;z-index:2;bottom:0;left:0;width:100%;height:72%;transform:translate3d(var(--subject-x),var(--subject-y),0);will-change:transform;pointer-events:none;filter:drop-shadow(0 8px 38px #0003)}
-.hero-subject{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-29%);object-fit:contain;mask-image:linear-gradient(to bottom,#000 0%,#000 91%,transparent 100%);animation:subject-arrive 1.3s .14s cubic-bezier(.2,.75,.2,1) both;pointer-events:none}
-@keyframes subject-arrive{from{opacity:0;transform:translateX(-29%) translateY(30px) scale(.99)}to{opacity:1;transform:translateX(-29%) translateY(0) scale(1)}}
+.hero-subject{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-52%);object-fit:contain;mask-image:linear-gradient(to bottom,#000 0%,#000 91%,transparent 100%);animation:subject-arrive 1.3s .14s cubic-bezier(.2,.75,.2,1) both;pointer-events:none}
+@keyframes subject-arrive{from{opacity:0;transform:translateX(-52%) translateY(30px) scale(.99)}to{opacity:1;transform:translateX(-52%) translateY(0) scale(1)}}
 .hero-summary,.hero-cta{position:absolute;z-index:4;top:57%;animation:aside-arrive .95s .48s cubic-bezier(.15,.75,.2,1) both}
 .hero-summary{left:max(5vw,calc((100vw - 1260px)/2));width:min(24vw,290px)}
 .hero-role{margin:0 0 15px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--depth-accent)}
@@ -37,8 +37,10 @@ html[data-theme] .hero-cinematic .hero-scroll{left:50%;right:auto;bottom:24px;tr
 @media(max-width:1000px) and (min-width:801px){html[data-theme] .hero-cinematic{min-height:730px}.hero-subject-layer{height:65%}.hero-summary,.hero-cta{top:53%}.hero-summary{left:4vw;width:25vw}.hero-cta{right:4vw;width:22vw}.hero-cv{font-size:14px;padding:12px;min-height:57px}.hero-summary>p:last-child{font-size:13px}}
 @media(max-width:800px){html[data-theme] .hero-cinematic{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:77px;gap:0}.hero-scene{position:relative;height:clamp(430px,69svh,650px);width:100%;overflow:hidden}.hero-subject-layer{height:73%;bottom:0}.hero-name>span{animation-delay:.08s}html[data-theme] .hero-cinematic .hero-name{top:22%;font-size:clamp(50px,13.4vw,102px);letter-spacing:-.08em}.hero-summary,.hero-cta{position:relative;left:auto;right:auto;top:auto;width:auto;margin:0 24px;animation-delay:.25s}.hero-summary{margin-top:8px;max-width:580px}.hero-role{font-size:10px}.hero-summary>p:last-child{font-size:14px}.hero-cta{padding-top:23px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;max-width:560px}.hero-cv{min-height:61px;font-size:15px;padding:11px 13px}.hero-work{font-size:12px;white-space:nowrap}html[data-theme] .hero-cinematic .hero-scroll{bottom:18px}}
 @media(max-width:400px){.hero-scene{height:clamp(385px,61svh,520px)}.hero-subject-layer{height:69%}.hero-summary,.hero-cta{margin-inline:18px}.hero-cta{gap:9px}.hero-cv{min-height:55px;font-size:13px;padding:9px}.cv-action-icon{height:28px;width:28px;font-size:15px}.hero-work{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.hero-name,.hero-subject-layer,.hero-depth-glow,.hero-depth-rings,.hero-cv{transform:none!important}.hero-name>span,.hero-summary,.hero-cta,.hero-subject{animation:none!important}.hero-subject{transform:translateX(-29%)!important}.project-art img{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-name,.hero-subject-layer,.hero-depth-glow,.hero-depth-rings,.hero-cv{transform:none!important}.hero-name>span,.hero-summary,.hero-cta,.hero-subject{animation:none!important}.hero-subject{transform:translateX(-52%)!important}.project-art img{transform:none!important}}
 /* Override the former split hero's gradient text and keep the new typography readable. */
 html[data-theme] .hero-cinematic .hero-name span{background:none;color:inherit;-webkit-text-fill-color:currentColor}
 html[data-theme] .hero-cinematic .hero-name .hero-name-dot{color:var(--depth-accent)}
 @media(max-width:1000px) and (min-width:801px){.hero-summary{width:22vw}}
+
+.hero-subject{clip-path:none;object-fit:contain;}
